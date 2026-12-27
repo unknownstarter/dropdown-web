@@ -12,6 +12,7 @@ const game: GameFile = {
         desc: "Breaking news! A BREAK hits Seoul.",
         icon: "Gamepad2",
     },
+    about: "A free action game for iPhone and Android. A crack opens in the sky over Seoul, and ordinary people such as a student, a convenience store worker and a developer fight off monsters with magic. A run takes about two minutes and ends with a boss. Spells evolve up to three times when you find the matching item, and the fight spreads from Gwanghwamun to 26 places including Tokyo, New York and Paris.",
     footerLabel: "BREAK ZERO",
     llms: {
         title: "BREAK ZERO: Seoul Mage Defense",
