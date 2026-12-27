@@ -132,13 +132,6 @@ export default function InsideDropdown({
                                         />
                                     );
                                 })}
-
-                                {/* Coming Soon */}
-                                <ProductCard
-                                    title="???"
-                                    desc="Hidden potential."
-                                    active={false}
-                                />
                             </div>
 
                             <div className="px-4 py-3 bg-white/5 text-[10px] text-white/30 text-center border-t border-white/5 uppercase tracking-wider">
