@@ -4,6 +4,7 @@ import PhoneFrame from "@/components/PhoneFrame";
 import Hero from "@/components/sections/Hero";
 import Manifesto from "@/components/sections/Manifesto";
 import InsideDropdown from "@/components/sections/InsideDropdown";
+import Products from "@/components/sections/Products";
 import WhyDropdown from "@/components/sections/WhyDropdown";
 import Footer from "@/components/sections/Footer";
 import { useEffect, useState } from "react";
@@ -22,6 +23,7 @@ export default function Home() {
       <Hero onExplore={() => setInsideOpen(true)} />
       <Manifesto />
       <InsideDropdown isOpen={insideOpen} setIsOpen={setInsideOpen} />
+      <Products />
       <WhyDropdown />
       <Footer />
     </PhoneFrame>
