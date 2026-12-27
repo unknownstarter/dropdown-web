@@ -15,6 +15,7 @@ const game: GameFile = {
         desc: "Raise a baby fawn on a little island.",
         icon: "Sprout",
     },
+    about: "A quiet game about raising a baby fawn that washed up on a small island after a storm. Rub the ground and it rains there, sprouts come up, and the fawn eats them and grows. Lanterns light up along the shore one by one until its mother's light is close. You buy it once: there are no ads, no extra purchases, no timers and no login, and it works offline.",
     footerLabel: "Dear",
     llms: {
         title: "Dear: Little Fawn Island",

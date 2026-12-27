@@ -12,6 +12,8 @@ export type GameFile = {
     langs: Record<string, string>;
     /** The card in the product list on the home page. */
     card: { title: string; desc: string; icon: GameIconName };
+    /** A few full sentences for "What we make" on the home page. Falls back to llms.summary. */
+    about?: string;
     /** Short name for the plain link in the footer. */
     footerLabel: string;
     /** The game's line in /llms.txt. `path` is the page to link (one of the langs paths); the game's own llms.txt is linked automatically. */

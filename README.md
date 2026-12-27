@@ -29,6 +29,7 @@ npm run dev
 | `origin` | 게임 사이트 주소. `/game/<이름>` 과 그 아래 주소가 전부 여기로 넘어간다 |
 | `langs` | 언어별 경로. 하나하나가 `/sitemap.xml` 에 실린다 |
 | `card` | 홈 화면 제품 목록의 카드 제목, 한 줄 설명, 아이콘 이름 |
+| `about` | 홈 화면 What we make 의 게임 설명 두세 문장. 없으면 `llms.summary` 를 쓴다 |
 | `footerLabel` | 푸터의 게임 링크 이름 |
 | `llms` | `/llms.txt` 의 게임 한 줄. 게임 사이트의 `llms.txt` 링크는 자동으로 붙는다 |
 | `order` | 카드, 푸터, `llms.txt` 에서의 순서. 작은 수가 먼저다. 새 게임은 지금 가장 큰 수에 1 을 더한다 |
