@@ -1,5 +1,9 @@
 import type { MetadataRoute } from "next";
 import { games, gameUrl, SITE } from "@/lib/games";
+import { journalLanguages, journalUrl, posts } from "@/lib/journal";
+import type { PostLang } from "@/lib/post";
+
+const POST_LANGS: PostLang[] = ["en", "ko"];
 
 // Game pages are served from each game's own site through the /game/<name> rewrites in next.config.ts.
 // Their public addresses are listed here, from the langs in each games/<name>.ts, so search engines find them under this domain.
@@ -19,6 +23,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
                 ...(paths.length > 1 ? { alternates: { languages } } : {}),
             }));
         }),
+        { url: `${SITE}/games`, changeFrequency: "monthly", priority: 0.8 },
+        { url: `${SITE}/about`, changeFrequency: "yearly", priority: 0.5 },
+        ...POST_LANGS.flatMap((lang) => [
+            { url: journalUrl(lang), changeFrequency: "monthly" as const, priority: 0.7, alternates: { languages: journalLanguages() } },
+            ...posts.map((post) => ({
+                url: journalUrl(lang, post.slug),
+                lastModified: post.date,
+                changeFrequency: "yearly" as const,
+                priority: 0.6,
+                alternates: { languages: journalLanguages(post.slug) },
+            })),
+        ]),
         { url: `${SITE}/privacy`, changeFrequency: "yearly", priority: 0.2 },
         { url: `${SITE}/terms`, changeFrequency: "yearly", priority: 0.2 },
     ];

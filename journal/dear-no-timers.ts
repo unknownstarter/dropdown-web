@@ -1,0 +1,80 @@
+import type { PostFile } from "../lib/post";
+
+const cover = { src: "/journal/dear-no-timers.jpg", width: 1200, height: 630 };
+const island = { src: "/journal/dear-island.webp", width: 1248, height: 702 };
+
+const post: PostFile = {
+    date: "2026-12-30",
+    order: 6,
+    game: "dear",
+    en: {
+        title: "Why Dear has no timers, ads or daily streaks",
+        summary: "While we were making Dear we kept a short list of things it would never do. This is the list, and what we put in their place.",
+        cover: { ...cover, alt: "The fawn stands on the island at night, surrounded by lit lamps, with the dark sea beside it" },
+        body: [
+            { type: "p", text: "A lot of games let you look after something small. Many of them also run a clock. A plant needs eight hours, a heart takes thirty minutes to come back, and a streak breaks if you miss Tuesday. It does bring people back. It also means you are never quite finished with the game, even when you have closed it." },
+            { type: "p", text: "Dear is about a baby fawn on a small island, and we wanted you to be able to put it down. So we kept a list of things we would leave out." },
+            { type: "h2", text: "What we left out" },
+            { type: "p", text: "**Timers.** A sprout grows the moment it gets the weather it wants. The day ends when there is nothing left to grow, and the next one starts as soon as the fawn is asleep. You will never see a number counting down." },
+            { type: "p", text: "**Ads, and things to buy.** You pay once when you download the game, 4,400 won in Korea, and that is all there is to pay." },
+            { type: "p", text: "**Streaks and daily rewards.** The island doesn't know what day it is where you live. Come back tomorrow or in March and you will find it as you left it." },
+            { type: "p", text: "**Guilt.** The fawn says it is hungry, or sleepy, or that it's going to catch that leaf. It has no line for when you've been gone. The game doesn't send notifications either." },
+            { type: "p", text: "**Growing old.** The fawn grows up, and that's where it stops. Nobody dies in this game." },
+            { type: "p", text: "**Signing in.** There is no account. The game runs without a connection, and on an iPhone your island is also saved to your own iCloud." },
+            { type: "h2", text: "What has to do the work instead" },
+            { type: "p", text: "A game that gives all of that up still needs a reason to be opened a second time. We settled on five, and an idea that didn't serve any of them was left out." },
+            { type: "list", items: [
+                "**Care.** Something small feels better because of you.",
+                "**Your own hand.** What you did yesterday is still there today.",
+                "**More than before.** The island is a bit wider and the fawn a bit bigger.",
+                "**Wondering.** What will be different in the morning?",
+                "**Rest.** Nobody hurries you, and it's fine to try something and be wrong.",
+            ] },
+            { type: "p", text: "You can see the fourth one from the shore. Mama's island sits on the horizon from the first evening, and each lamp you light brings it one step closer. When a lamp comes on, new land rises out of the sea on your side too. There is no need for a clock when people can see where they're heading." },
+            { type: "figure", images: [{ ...island, alt: "The island from above, a chain of green places reaching into the sea with two fawns in the middle" }], caption: "After six places the island has become a long path toward Mama." },
+            { type: "h2", text: "Showing instead of telling" },
+            { type: "p", text: "We had one more rule: the fawn or the island should show you what happened, before any number or menu does. A lamp lights up and you can see its beam cross the water. When the fawn wants something, a picture appears over its head. There are numbers in the game, but you can play all the way to the end without reading them." },
+            { type: "h2", text: "What it costs" },
+            { type: "p", text: "A game like this gets paid for once. If you love it and play for a month, nothing more comes in, and nobody taps you on the shoulder to come back. Our other two games, [TILTDOWN](/game/tiltdown/en) and [BREAK ZERO](/game/breakzero/en), are free, so they have to earn their keep in other ways. Dear is the one where we didn't want any of that on the screen." },
+            { type: "p", text: "It also means the game can end. Reaching Mama takes 23 days on the island, which you can spread over a month or play in a few evenings, and there is more to see after that. If you finish it, feel good about it and delete it, we'd call that a success." },
+            { type: "h2", text: "If you are picking a game for a child" },
+            { type: "p", text: "There's nothing to buy inside and nothing to sign up for. It collects no data, works on a plane, and stops whenever you say it's time. If you want to know what the two of you will be doing, read [How to look after your fawn](/journal/dear-gestures)." },
+        ],
+    },
+    ko: {
+        title: "디어에는 왜 기다림도 광고도 출석도 없을까",
+        summary: "디어를 만드는 동안 이 게임이 하지 않을 일을 적어 두었어요. 그 목록과, 그 자리에 대신 넣은 것을 소개해요.",
+        cover: { ...cover, alt: "켜진 등불에 둘러싸여 밤의 섬에 서 있는 아기 사슴과 그 옆의 어두운 바다" },
+        body: [
+            { type: "p", text: "작은 것을 돌보는 게임은 많아요. 그런 게임에는 시계가 돌아가고 있을 때도 많고요. 작물은 여덟 시간을 기다려야 하고, 하트는 삼십 분마다 하나씩 차고, 화요일을 건너뛰면 출석이 끊겨요. 덕분에 사람들이 돌아오긴 해요. 대신 게임을 꺼도 꺼진 것 같지가 않죠." },
+            { type: "p", text: "디어는 작은 섬에 사는 아기 사슴 이야기예요. 우리는 이 게임을 마음 편히 내려놓을 수 있었으면 했어요. 그래서 넣지 않을 것을 목록으로 적어 두고 만들었어요." },
+            { type: "h2", text: "넣지 않은 것" },
+            { type: "p", text: "**기다리는 시간.** 싹은 바라는 날씨를 만나면 바로 자라요. 더 키울 것이 없으면 하루가 끝나고, 사슴이 잠들면 곧바로 다음 날이에요. 줄어드는 숫자를 볼 일이 없어요." },
+            { type: "p", text: "**광고와 살 것.** 내려받을 때 한 번, 우리나라에서는 4,400원을 내요. 그 뒤로는 낼 돈이 없어요." },
+            { type: "p", text: "**출석과 연속 기록.** 섬은 오늘이 며칠인지 몰라요. 내일 와도, 3월에 와도 두고 간 그대로예요." },
+            { type: "p", text: "**미안하게 만드는 말.** 사슴은 배고프다고도 하고, 졸리다고도 하고, 잎을 잡아야겠다고도 해요. 하지만 왜 이제 왔느냐는 말은 하지 않아요. 알림도 보내지 않아요." },
+            { type: "p", text: "**늙는 것.** 사슴은 자라지만 거기까지예요. 이 게임에서는 아무도 죽지 않아요." },
+            { type: "p", text: "**로그인.** 계정이 없어요. 인터넷이 없어도 되고, 아이폰에서는 내 아이클라우드에도 섬이 저장돼요." },
+            { type: "h2", text: "그럼 무엇으로 다시 켜게 할까" },
+            { type: "p", text: "이걸 다 빼고 나면 게임을 다시 켤 까닭이 따로 있어야 해요. 우리는 다섯 가지로 정했고, 다섯 중 어디에도 닿지 않는 생각은 넣지 않았어요." },
+            { type: "list", items: [
+                "**돌봄.** 작은 것이 나 때문에 편안해져요.",
+                "**내 손으로 바꾼 것.** 어제 한 일이 오늘도 그대로 있어요.",
+                "**쌓임.** 섬은 조금 더 넓어지고 사슴은 조금 더 컸어요.",
+                "**궁금함.** 내일 아침에는 뭐가 달라져 있을까요?",
+                "**쉼.** 아무도 재촉하지 않고, 해 보다가 틀려도 괜찮아요.",
+            ] },
+            { type: "p", text: "궁금함은 바닷가에 서면 눈에 보여요. 엄마 섬은 첫날 저녁부터 수평선에 있고, 등불을 하나 켤 때마다 한 걸음씩 다가와요. 그때 이쪽 섬에서도 새 땅이 솟고요. 어디로 가고 있는지 보이면 시계는 없어도 돼요." },
+            { type: "figure", images: [{ ...island, alt: "위에서 내려다본 섬. 초록빛 땅이 바다로 길게 이어지고 가운데에 사슴 둘이 있어요" }], caption: "여섯 곳이 이어지면 섬은 엄마에게 가는 긴 길이 돼요." },
+            { type: "h2", text: "말보다 먼저 보여 주기" },
+            { type: "p", text: "규칙이 하나 더 있었어요. 무슨 일이 일어났는지는 숫자나 메뉴보다 사슴과 섬이 먼저 보여 줘야 한다는 거예요. 등불이 켜지면 빛이 바다를 건너가는 게 보여요. 사슴이 바라는 것이 있으면 머리 위에 그림이 떠요. 숫자도 있긴 하지만 하나도 안 읽어도 끝까지 갈 수 있어요." },
+            { type: "h2", text: "대신 치르는 값" },
+            { type: "p", text: "이런 게임은 돈을 한 번만 받아요. 아주 마음에 들어서 한 달을 해도 더 들어오는 것은 없고, 돌아오라고 어깨를 두드리는 사람도 없어요. 우리가 만든 다른 두 게임, [틸트다운](/game/tiltdown)과 [브레이크 제로](/game/breakzero)는 무료라서 다른 방법으로 제 몫을 벌어야 해요. 디어만큼은 화면에 그런 것이 하나도 없었으면 했어요." },
+            { type: "p", text: "끝이 있는 게임이 된다는 뜻이기도 해요. 엄마에게 가기까지 섬에서 23일이 걸려요. 한 달에 나눠 해도 되고 며칠 저녁에 몰아서 해도 되고, 그 뒤에도 볼 것이 남아 있어요. 다 하고 나서 좋았다고 생각하며 지운다면, 그걸로 잘된 거라고 생각해요." },
+            { type: "h2", text: "아이가 할 게임을 고르는 중이라면" },
+            { type: "p", text: "안에서 살 것도, 가입할 것도 없어요. 데이터를 모으지 않고, 비행기 안에서도 되고, 그만하자고 할 때 바로 그만할 수 있어요. 함께 무엇을 하게 될지 궁금하면 [아기 사슴을 돌보는 법](/ko/journal/dear-gestures)을 읽어 보세요." },
+        ],
+    },
+};
+
+export default post;

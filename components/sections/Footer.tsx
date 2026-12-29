@@ -15,8 +15,13 @@ export default function Footer() {
                 <a href="https://www.threads.net/@whatif_multiverse" target="_blank" rel="noopener noreferrer" className="hover:text-white/60 transition-colors" onClick={() => handleSocialClick("threads")}>Threads</a>
                 <a href="mailto:whatif.milkyway.dev@gmail.com" className="hover:text-white/60 transition-colors" onClick={() => handleSocialClick("email")}>Email</a>
             </div>
+            <nav aria-label="Site" className="flex justify-center gap-4">
+                <Link href="/games" className="hover:text-white/60 transition-colors">Games</Link>
+                <Link href="/journal" className="hover:text-white/60 transition-colors">Journal</Link>
+                <Link href="/about" className="hover:text-white/60 transition-colors">About</Link>
+            </nav>
             {/* Plain links so search engines can reach the game pages (the product list above is collapsed until opened). */}
-            <nav aria-label="Games" className="flex justify-center gap-4">
+            <nav aria-label="Game sites" className="flex justify-center gap-4">
                 {games.map((game) => (
                     <a key={game.name} href={`/game/${game.name}`} className="hover:text-white/60 transition-colors">{game.footerLabel}</a>
                 ))}

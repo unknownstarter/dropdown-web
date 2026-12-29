@@ -1,4 +1,5 @@
 import { games, gameUrl, SITE } from "@/lib/games";
+import { journalUrl, posts } from "@/lib/journal";
 
 // /llms.txt: a short plain-text guide to the company for AI assistants.
 // The games section is built from games/<name>.ts; each game's own facts live in its site's llms.txt, which is only linked here.
@@ -30,8 +31,12 @@ export function GET() {
         "## Games",
         ...gameLines,
         "",
+        "## Journal",
+        ...posts.map((post) => `- [${post.en.title}](${journalUrl("en", post.slug)}): ${post.en.summary} Korean: ${journalUrl("ko", post.slug)}`),
+        "",
         "## Site",
         `- [Home](${SITE})`,
+        `- [About and contact](${SITE}/about)`,
         `- [Sitemap](${SITE}/sitemap.xml)`,
         "",
     ].join("\n");
