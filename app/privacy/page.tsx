@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SiteNav from "@/components/SiteNav";
 
 export const metadata = {
     title: "개인정보처리방침 | Dropdown",
@@ -7,9 +7,7 @@ export const metadata = {
 export default function PrivacyPage() {
     return (
         <main className="max-w-2xl mx-auto px-6 py-16 text-white/80 text-sm leading-relaxed">
-            <Link href="/" className="text-white/30 text-xs hover:text-white/60 transition-colors">
-                ← 돌아가기
-            </Link>
+            <SiteNav className="-mx-6 -mt-16" />
 
             <h1 className="text-xl font-semibold text-white mt-8 mb-8">개인정보처리방침</h1>
 

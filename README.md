@@ -43,6 +43,7 @@ npm run dev
 | 제품 목록의 게임 카드 | `components/sections/InsideDropdown.tsx` |
 | 푸터의 게임 링크 | `components/sections/Footer.tsx` |
 | `/llms.txt` | `app/llms.txt/route.ts` |
+| `/games` 의 게임 소개 | `app/games/page.tsx` |
 
 ### 예외
 
@@ -55,3 +56,34 @@ npm run build
 ```
 
 빌드가 통과하면 `.next/server/app/sitemap.xml.body` 와 `.next/server/app/llms.txt.body` 에서 결과를 볼 수 있다.
+
+## Journal
+
+게임 이야기와 안내 글은 `/journal` (영어) 과 `/ko/journal` (한국어) 에 있다.
+글 한 편은 `journal/<이름>.ts` 파일 하나다. 파일 이름이 곧 주소의 `<이름>` 이고, 두 언어를 한 파일에 적는다.
+
+### 규칙
+
+- **영어와 한국어를 둘 다 쓴다.** 한쪽이 비면 빌드가 실패한다. 내용은 같게 두되 번역투가 되지 않게 따로 쓴다
+- **숫자는 스토어에 나가 있는 판의 코드나 자료에서 확인한 것만 적는다.** 설계 문서와 화면 문구는 실제 동작과 다를 때가 있다
+- 아직 공개하지 않은 게임과 판, 매출과 지표, 다른 회사의 게임 이름은 적지 않는다
+- 날짜 (`date`) 는 실제로 올리는 날이다. 순서는 최근 날짜가 먼저이고, 같은 날이면 `order` 가 작은 글이 먼저다
+- 밖의 자료를 근거로 쓴 문장에는 출처 링크를 단다
+
+### 글 파일에 적는 것
+
+`journal/dear-gestures.ts` 를 복사해서 시작하면 된다. 본문은 `lib/post.ts` 의 `Block` 을 차례로 늘어놓은 것이다.
+
+| 항목 | 뜻 |
+|---|---|
+| `date`, `order` | 올린 날과 같은 날 안의 순서 |
+| `game` | `games/` 의 파일 이름. 적으면 글 끝에 내려받기 단추가 붙고 `/games` 의 그 게임 아래에 실린다. 여러 게임 이야기면 뺀다 |
+| `title`, `summary`, `cover` | 목록, 검색 결과, 공유 카드에 쓰인다. 표지는 1200x630 |
+| `body` | `h2`, `h3`, `p`, `list`, `table` (세 칸까지), `figure`, `strips` (길이에 비례한 띠) |
+
+글 안에서 `[글](주소)` 는 링크, `**굵게**` 는 굵은 글씨가 된다.
+그림은 `public/journal/` 에 두고, 실제로 보이는 폭의 두 배 안으로 미리 줄인다. `width` 와 `height` 는 파일의 실제 크기로 적는다.
+
+### 글 하나로 바뀌는 것
+
+첫 화면의 최근 글 셋, `/journal` 과 `/ko/journal` 목록, `/games`, `/sitemap.xml`, `/llms.txt` 가 저절로 바뀐다.
