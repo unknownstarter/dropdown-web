@@ -1,5 +1,6 @@
 import { games, gameUrl, SITE } from "@/lib/games";
 import { journalUrl, posts } from "@/lib/journal";
+import { findPage, plain, wikiNames, wikiUrl } from "@/lib/wiki";
 
 // /llms.txt: a short plain-text guide to the company for AI assistants.
 // The games section is built from games/<name>.ts; each game's own facts live in its site's llms.txt, which is only linked here.
@@ -20,6 +21,12 @@ export function GET() {
         return `- [${game.llms.title}](${gameUrl(game, game.llms.path)})${summary} More facts: ${gameUrl(game, "/llms.txt")}`;
     });
 
+    // One line per wiki, pointing at its first page.
+    const wikiLines = wikiNames.flatMap((wiki) => {
+        const root = findPage(wiki, "");
+        return root ? [`- [${root.title}](${wikiUrl(wiki)}): ${plain(root.summary)} Korean only.`] : [];
+    });
+
     const body = [
         "# Dropdown",
         "",
@@ -34,6 +41,7 @@ export function GET() {
         "## Journal",
         ...posts.map((post) => `- [${post.en.title}](${journalUrl("en", post.slug)}): ${post.en.summary} Korean: ${journalUrl("ko", post.slug)}`),
         "",
+        ...(wikiLines.length > 0 ? ["## Wikis", ...wikiLines, ""] : []),
         "## Site",
         `- [Home](${SITE})`,
         `- [About and contact](${SITE}/about)`,

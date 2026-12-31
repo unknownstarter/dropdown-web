@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
 import type { GameFile } from "./lib/game";
@@ -17,7 +17,18 @@ const origins = readdirSync(GAMES_DIR)
         return [file.slice(0, -3), game.origin];
     });
 
+// Wikis live at /<wiki>/docs, one folder in wiki/ each (see lib/wiki.ts). Until a wiki's game has a page of its own
+// at /<wiki>, that address leads to the wiki. The move is temporary so it can be taken back.
+const WIKI_DIR = path.join(process.cwd(), "wiki");
+
+const wikis = existsSync(WIKI_DIR)
+    ? readdirSync(WIKI_DIR, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()
+    : [];
+
 const nextConfig: NextConfig = {
+    async redirects() {
+        return wikis.map((wiki) => ({ source: `/${wiki}`, destination: `/${wiki}/docs`, permanent: false }));
+    },
     async rewrites() {
         return origins.flatMap(([name, origin]) => [
             { source: `/game/${name}`, destination: `${origin}/` },

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { games, gameUrl, SITE } from "@/lib/games";
 import { journalLanguages, journalUrl, posts } from "@/lib/journal";
 import type { PostLang } from "@/lib/post";
+import { pagesInOrder, wikiNames, wikiUrl } from "@/lib/wiki";
 
 const POST_LANGS: PostLang[] = ["en", "ko"];
 
@@ -35,6 +36,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
                 alternates: { languages: journalLanguages(post.slug) },
             })),
         ]),
+        // Wiki pages, from the folders in wiki/. Pages still hidden (see lib/wiki.ts) are not listed.
+        ...wikiNames.flatMap((wiki) =>
+            pagesInOrder(wiki).map((page) => ({
+                url: wikiUrl(wiki, page.path),
+                lastModified: page.updated,
+                changeFrequency: "monthly" as const,
+                priority: page.path === "" ? 0.7 : 0.5,
+            })),
+        ),
         { url: `${SITE}/privacy`, changeFrequency: "yearly", priority: 0.2 },
         { url: `${SITE}/terms`, changeFrequency: "yearly", priority: 0.2 },
     ];
