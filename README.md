@@ -87,3 +87,65 @@ npm run build
 ### 글 하나로 바뀌는 것
 
 첫 화면의 최근 글 셋, `/journal` 과 `/ko/journal` 목록, `/games`, `/sitemap.xml`, `/llms.txt` 가 저절로 바뀐다.
+
+## Wiki
+
+게임 위키는 `/<위키 이름>/docs` 에 있다. 첫 위키는 신의 레지던트 (`/divine-resident/docs`) 다.
+쪽 하나는 `wiki/<위키 이름>/` 아래의 `.ts` 파일 하나이고, **폴더가 그대로 주소다.** 폴더의 `index.ts` 가 그 갈래의 첫 쪽이다.
+
+| 파일 | 주소 |
+|---|---|
+| `wiki/divine-resident/index.ts` | `/divine-resident/docs` |
+| `wiki/divine-resident/people/index.ts` | `/divine-resident/docs/people` |
+| `wiki/divine-resident/people/oneul.ts` | `/divine-resident/docs/people/oneul` |
+| `wiki/divine-resident/patients/ch1/kang-taesu.ts` | `/divine-resident/docs/patients/ch1/kang-taesu` |
+
+### 규칙
+
+- **쪽을 더할 때는 `wiki/<위키 이름>/` 에 파일만 추가한다.** 손으로 고치는 목록 파일은 없다. 그림은 `public/wiki/<위키 이름>/` 에 둔다
+- 폴더는 세 단까지 내려간다. 폴더에는 `index.ts` 가 꼭 있어야 한다. 없으면 빌드가 실패한다
+- 파일은 `export default { ... } satisfies WikiFile;` 로 끝난다. 항목의 뜻은 `lib/wiki-page.ts` 에 적혀 있다
+- 새 위키는 `wiki/` 에 폴더 하나를 더하면 생긴다. 화면 부품 (`components/wiki/`) 은 위키 이름만 받아서 그대로 쓰인다
+
+### 본문에 쓸 수 있는 것
+
+저널의 `Block` (`h2`, `h3`, `p`, `list`, `table`, `figure`, `strips`) 에 더해 아래를 쓴다.
+
+| 블록 | 뜻 |
+|---|---|
+| `lines` | 대사. `who` 를 비우면 해설이다 |
+| `note` | 눈에 띄는 안내 상자 |
+| `fold` | 눌러야 열리는 글. 정답과 뒷이야기에 쓴다 |
+| `papers` | 참고 논문. `pmid` 로 PubMed 에 잇는다 |
+| `children` | 바로 아래 쪽들을 카드로 늘어놓는다 |
+
+- 글 안의 링크는 저널과 같은 `[글](주소)` 이고, 같은 위키의 쪽은 `[강태수](docs:patients/ch1/kang-taesu)` 처럼 적는다. **없는 쪽을 가리키면 빌드가 실패한다**
+- `fold` 안의 글은 찾기, 요약, 이 쪽의 차례에 나오지 않고, 검색 엔진이 미리보기로 쓰지 않게 `data-nosnippet` 으로 감싸인다. `summary` 에는 정답을 적지 않는다
+- `h2` 와 `h3` 은 오른쪽 "이 쪽의 차례" 에 실린다. 제목 글자가 곧 주소의 `#` 뒤에 붙는 이름이다
+
+### 의학 쪽
+
+`medical: true` 인 쪽과 그 아래 쪽은 `lib/wiki.ts` 의 `MEDICAL_PUBLIC` 에 그 위키가 있을 때만 공개된다. 없으면 목차, 주소, 찾기, 사이트맵에서 빠진다. 그 쪽을 가리키는 링크는 글자만 남는다.
+의사가 감수하면 `MEDICAL_REVIEWER` 에 이름을 적는다. 그러면 의학 쪽 아래에 나온다. 시안을 볼 때는 전부 보이게 켠다.
+
+```bash
+WIKI_DRAFT=1 npm run dev
+```
+
+`WIKI_DRAFT=1` 로 만든 빌드는 올리지 않는다.
+
+### 쪽 하나로 바뀌는 것
+
+| 결과 | 만드는 코드 |
+|---|---|
+| 쪽의 주소, 제목과 설명, 길 표시와 글의 구조화 자료 | `app/[wiki]/docs/[[...path]]/page.tsx`, `lib/wiki.ts` |
+| 왼쪽 목차, 길 표시, 이전과 다음, 갈래 카드 | `components/wiki/` |
+| 찾기 (`/<위키 이름>/docs/search.json`) | `app/[wiki]/docs/search.json/route.ts` |
+| `/sitemap.xml`, `/llms.txt` 의 위키 한 줄 | `app/sitemap.ts`, `app/llms.txt/route.ts` |
+| `/<위키 이름>` 에서 위키로 가는 임시 이동 | `next.config.ts` |
+
+### 화면
+
+위키 구역만 밝은 바탕이다. 색은 `app/globals.css` 의 `--color-wiki-*` 여덟 개이고 다른 화면에서는 쓰지 않는다.
+보조 글자색과 링크색은 흰 판 위에서만 대비 4.5배를 넘으므로, 글자는 모두 흰 판 (`bg-wiki-board`) 위에 둔다.
+목차와 접는 글은 `<details>` 라서 스크립트가 꺼져도 열린다. 스크립트가 필요한 것은 찾기뿐이다.

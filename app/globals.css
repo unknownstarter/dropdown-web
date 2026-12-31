@@ -4,6 +4,16 @@
   --color-background: #121212;
   --color-foreground: #ffffff;
   --font-sans: var(--font-inter);
+
+  /* The wiki pages (/<wiki>/docs) are light, like the games. Nothing else uses these. */
+  --color-wiki-page: #edf4fb;
+  --color-wiki-board: #ffffff;
+  --color-wiki-rule: #c9d7e8;
+  --color-wiki-text: #14295a;
+  --color-wiki-sub: #5f7096;
+  --color-wiki-act: #0b7f73;
+  --color-wiki-gold: #e3b24a;
+  --color-wiki-bad: #e02b43;
 }
 
 :root {
@@ -20,3 +30,8 @@ body {
 }
 
 /* Custom Utilities if needed later, but Tailwind v4 style above covers basics */
+
+/* On a wiki page the whole window is light, including what shows when the page is pulled past its ends. */
+body:has([data-wiki]) {
+  background: var(--color-wiki-page);
+}
