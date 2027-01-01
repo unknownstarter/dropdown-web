@@ -47,5 +47,6 @@ export default {
         },
         { type: "p", text: "확신이 50%보다 낮을 때 치료하면 환자를 살려도 별은 하나입니다. 모자란 별은 환자 수첩에서 다시 진료해 받을 수 있습니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

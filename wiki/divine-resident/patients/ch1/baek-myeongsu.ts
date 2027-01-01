@@ -3,6 +3,7 @@ import type { WikiFile } from "../../../../lib/wiki-page";
 export default {
     order: 6,
     title: "백명수",
+    seoTitle: "백명수 환자 공략",
     summary: "일어서면 비틀거리고 바닥이 움직인다고 말하는 전직 용접공입니다.",
     thumb: { src: "/wiki/divine-resident/patients/baek-myeongsu-card.webp", width: 640, height: 400, alt: "용접 안경을 목에 건 백명수" },
     info: {
@@ -116,5 +117,6 @@ export default {
             ],
         },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

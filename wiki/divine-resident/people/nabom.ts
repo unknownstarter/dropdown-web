@@ -42,5 +42,6 @@ export default {
         { type: "h2", text: "짝 능력" },
         { type: "p", text: "나봄의 준비입니다. 3분이 걸리는 피검사에 시간이 들지 않습니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

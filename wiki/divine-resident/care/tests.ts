@@ -59,5 +59,6 @@ export default {
         },
         { type: "p", text: "환자에 따라 걸리는 시간이 조금 다를 수 있습니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ChevronDown, ChevronRight } from "lucide-react";
-import { SITE } from "@/lib/games";
-import { findPage, headingsOf, MEDICAL_REVIEWER, navName, pagesInOrder, plain, trailOf, wikiPath, wikiUrl, type WikiPage } from "@/lib/wiki";
+import { findPage, headingsOf, MEDICAL_REVIEWER, navName, pagesInOrder, trailOf, wikiJsonLd, wikiPath, type WikiPage } from "@/lib/wiki";
 import { cn } from "@/lib/utils";
 import WikiBody, { Picture } from "./WikiBody";
 import WikiInline from "./WikiInline";
@@ -30,27 +29,7 @@ export default function WikiPageView({ page }: { page: WikiPage }) {
     const next = order[at + 1];
     const medical = trail.some((step) => step.medical);
     const reviewer = MEDICAL_REVIEWER[wiki];
-    const picture = page.thumb ?? page.info?.image;
-
-    const jsonLd = [
-        {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: trail.map((step, i) => ({ "@type": "ListItem", position: i + 1, name: navName(step), item: wikiUrl(wiki, step.path) })),
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            headline: page.title,
-            description: plain(page.summary),
-            ...(picture ? { image: SITE + picture.src } : {}),
-            dateModified: page.updated,
-            inLanguage: "ko",
-            mainEntityOfPage: wikiUrl(wiki, page.path),
-            author: { "@type": "Organization", name: "Dropdown", url: SITE },
-            publisher: { "@type": "Organization", name: "Dropdown", url: SITE, logo: `${SITE}/logo.png` },
-        },
-    ];
+    const jsonLd = wikiJsonLd(page);
 
     return (
         <div data-wiki={wiki} lang="ko" className="min-h-screen break-keep bg-wiki-page text-base text-wiki-text">

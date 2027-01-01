@@ -37,5 +37,6 @@ export default {
         { type: "h2", text: "회진 노트 밖에서 참고한 자료" },
         { type: "p", text: "[이의 있어요!](docs:care/objection), [걸려 오는 전화](docs:care/consult), [당직](docs:hospital/duty), [꿀잠](docs:hospital/meals)을 만들 때도 의학 자료와 연구를 참고했습니다. 이 자료는 317편에 넣지 않았습니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

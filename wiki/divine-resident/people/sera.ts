@@ -37,5 +37,6 @@ export default {
         { type: "h2", text: "짝 능력" },
         { type: "p", text: "촉입니다. 진짜 병의 확률이 더 높게 시작합니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

@@ -24,7 +24,7 @@ export function GET() {
     // One line per wiki, pointing at its first page.
     const wikiLines = wikiNames.flatMap((wiki) => {
         const root = findPage(wiki, "");
-        return root ? [`- [${root.title}](${wikiUrl(wiki)}): ${plain(root.summary)} Korean only.`] : [];
+        return root ? [`- [${root.title}](${wikiUrl(wiki)}): ${root.game?.description ?? plain(root.summary)} Korean only. All pages: ${wikiUrl(wiki, "llms.txt")} Full text: ${wikiUrl(wiki, "llms-full.txt")}`] : [];
     });
 
     const body = [

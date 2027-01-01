@@ -37,5 +37,6 @@ export default {
         { type: "h2", text: "짝 능력" },
         { type: "p", text: "두근두근입니다. 그날 맥박을 1.5배로 받습니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

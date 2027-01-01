@@ -31,5 +31,6 @@ export default {
         },
         { type: "p", text: "환자를 놓치면 [그날 아침으로](docs:start/rewind) 돌아갑니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

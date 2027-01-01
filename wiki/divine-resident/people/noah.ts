@@ -50,5 +50,6 @@ export default {
             ],
         },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

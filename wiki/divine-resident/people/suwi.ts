@@ -37,5 +37,6 @@ export default {
         { type: "h2", text: "짝 능력" },
         { type: "p", text: "빠른 손입니다. 모든 검사가 1분 빨라집니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

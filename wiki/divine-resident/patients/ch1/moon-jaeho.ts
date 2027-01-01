@@ -3,6 +3,7 @@ import type { WikiFile } from "../../../../lib/wiki-page";
 export default {
     order: 5,
     title: "문재호",
+    seoTitle: "문재호 환자 공략",
     summary: "비틀거리며 같은 말만 되풀이하는 배달 기사입니다. 술에 취한 것처럼 보입니다.",
     thumb: { src: "/wiki/divine-resident/patients/moon-jaeho-card.webp", width: 640, height: 400, alt: "붉은 조끼를 입고 헬멧을 든 문재호" },
     info: {
@@ -116,5 +117,6 @@ export default {
             ],
         },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

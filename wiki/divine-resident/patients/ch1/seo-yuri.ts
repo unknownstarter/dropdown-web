@@ -3,6 +3,7 @@ import type { WikiFile } from "../../../../lib/wiki-page";
 export default {
     order: 3,
     title: "서유리",
+    seoTitle: "서유리 환자 공략",
     summary: "언니 결혼식에서 축가를 부르기 직전에 쓰러진 신부 들러리입니다.",
     thumb: { src: "/wiki/divine-resident/patients/seo-yuri-card.webp", width: 640, height: 400, alt: "분홍 드레스를 입고 목을 짚은 서유리" },
     info: {
@@ -119,5 +120,6 @@ export default {
             ],
         },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

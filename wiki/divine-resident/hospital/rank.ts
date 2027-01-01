@@ -45,5 +45,6 @@ export default {
         },
         { type: "p", text: "5장 이후의 보상은 적지 않았습니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

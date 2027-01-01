@@ -195,10 +195,155 @@ export function searchIndex(wiki: string): SearchEntry[] {
     }));
 }
 
+/** The questions of a `faq` page: each h3 with the paragraphs right under it. */
+function questionsOf(page: WikiPage): { question: string; answer: string }[] {
+    const found: { question: string; answer: string }[] = [];
+    let open = false;
+    for (const block of page.body) {
+        if (block.type === "h3") {
+            found.push({ question: plain(block.text), answer: "" });
+            open = true;
+        } else if (block.type === "p" && open) {
+            const last = found[found.length - 1];
+            last.answer = `${last.answer} ${plain(block.text)}`.trim();
+        } else open = false;
+    }
+    return found.filter((item) => item.answer);
+}
+
+function papersOf(blocks: WikiBlock[]): { text: string; journal: string; year: string; pmid: string }[] {
+    return blocks.flatMap((block) => (block.type === "papers" ? block.items : block.type === "fold" ? papersOf(block.body) : []));
+}
+
+/** schema.org data for a page: where it sits, the article, and the game or the questions when the page has them. */
+export function wikiJsonLd(page: WikiPage): object[] {
+    const root = findPage(page.wiki, "")!;
+    const url = wikiUrl(page.wiki, page.path);
+    const gameId = `${wikiUrl(page.wiki)}#game`;
+    const siteId = `${wikiUrl(page.wiki)}#wiki`;
+    const studio = { "@type": "Organization", name: "Dropdown", url: SITE, logo: `${SITE}/logo.png` };
+    const picture = page.thumb ?? page.info?.image;
+    const papers = papersOf(page.body);
+    const questions = page.faq ? questionsOf(page) : [];
+    const data: object[] = [
+        {
+            "@type": "BreadcrumbList",
+            itemListElement: trailOf(page).map((step, i) => ({ "@type": "ListItem", position: i + 1, name: navName(step), item: wikiUrl(page.wiki, step.path) })),
+        },
+        {
+            "@type": "Article",
+            headline: page.seoTitle ?? page.title,
+            description: plain(page.summary),
+            ...(picture ? { image: SITE + picture.src } : {}),
+            datePublished: page.published,
+            dateModified: page.updated,
+            inLanguage: "ko",
+            mainEntityOfPage: url,
+            isPartOf: { "@type": "WebSite", "@id": siteId, name: root.title, url: wikiUrl(page.wiki), inLanguage: "ko" },
+            ...(root.game ? { about: { "@type": "VideoGame", "@id": gameId, name: root.game.name } } : {}),
+            ...(papers.length > 0
+                ? {
+                      citation: papers.map((paper) => ({
+                          "@type": "ScholarlyArticle",
+                          headline: paper.text,
+                          isPartOf: { "@type": "Periodical", name: paper.journal },
+                          datePublished: paper.year,
+                          url: `https://pubmed.ncbi.nlm.nih.gov/${paper.pmid}/`,
+                      })),
+                  }
+                : {}),
+            author: studio,
+            publisher: studio,
+        },
+    ];
+    if (page.path === "" && page.game) {
+        data.push({
+            "@type": "VideoGame",
+            "@id": gameId,
+            name: page.game.name,
+            alternateName: page.game.alternateName,
+            description: page.game.description,
+            url,
+            ...(picture ? { image: SITE + picture.src } : {}),
+            genre: page.game.genre,
+            gamePlatform: page.game.platforms,
+            operatingSystem: page.game.platforms.join(", "),
+            applicationCategory: "GameApplication",
+            inLanguage: page.game.languages,
+            publisher: studio,
+        });
+    }
+    if (questions.length > 0) {
+        data.push({
+            "@type": "FAQPage",
+            "@id": `${url}#faq`,
+            inLanguage: "ko",
+            mainEntity: questions.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
+        });
+    }
+    return data.map((item) => ({ "@context": "https://schema.org", ...item }));
+}
+
+/** A page's blocks as Markdown for AI assistants. Folds (answers) are left out. */
+function markdown(blocks: WikiBlock[]): string {
+    const row = (cells: string[]) => `| ${cells.map(plain).join(" | ")} |`;
+    return blocks
+        .map((block): string => {
+            switch (block.type) {
+                case "h2":
+                    return `### ${plain(block.text)}`;
+                case "h3":
+                    return `#### ${plain(block.text)}`;
+                case "p":
+                case "note":
+                    return plain(block.text);
+                case "list":
+                    return block.items.map((item) => `- ${plain(item)}`).join("\n");
+                case "table":
+                    return [row(block.head), row(block.head.map(() => "---")), ...block.rows.map(row)].join("\n");
+                case "lines":
+                    return block.items.map((item) => (item.who ? `${item.who}: ${plain(item.text)}` : plain(item.text))).join("\n");
+                case "papers":
+                    return block.items.map((item) => `- ${item.text} (${item.journal}, ${item.year}) https://pubmed.ncbi.nlm.nih.gov/${item.pmid}/`).join("\n");
+                case "strips":
+                    return block.rows.map((strip) => `- ${strip.title}: ${strip.note}`).join("\n");
+                case "figure":
+                case "fold":
+                case "children":
+                    return "";
+            }
+        })
+        .filter(Boolean)
+        .join("\n\n");
+}
+
+/** /<wiki>/docs/llms.txt: every page on one line. With `full`, /<wiki>/docs/llms-full.txt: the text of every page too. */
+export function wikiLlms(wiki: string, full: boolean): string {
+    const root = findPage(wiki, "")!;
+    const pages = pagesInOrder(wiki);
+    const head = [`# ${root.title}`, `> ${root.game?.description ?? plain(root.summary)}`];
+    if (!full) {
+        const lines = pages.map((page) => `${"  ".repeat(Math.max(0, trailOf(page).length - 2))}- [${page.title}](${wikiUrl(wiki, page.path)}): ${plain(page.summary)}`);
+        return [...head, lines.join("\n"), `[llms-full.txt](${wikiUrl(wiki, "llms-full.txt")})`].join("\n\n") + "\n";
+    }
+    const texts = pages.map((page) =>
+        [
+            `## ${trailOf(page).slice(1).map(navName).join(" > ") || page.title}`,
+            `${wikiUrl(wiki, page.path)} (${page.updated})`,
+            plain(page.summary),
+            page.info?.rows.map((fact) => `- ${fact.label}: ${plain(fact.text)}`).join("\n") ?? "",
+            markdown(page.body),
+        ]
+            .filter(Boolean)
+            .join("\n\n"),
+    );
+    return [...head, ...texts].join("\n\n") + "\n";
+}
+
 export function wikiMetadata(page: WikiPage): Metadata {
     const root = findPage(page.wiki, "");
     const url = wikiUrl(page.wiki, page.path);
-    const title = page.path === "" ? page.title : `${page.title} | ${root?.title ?? page.wiki}`;
+    const title = page.path === "" ? (page.seoTitle ?? page.title) : `${page.seoTitle ?? page.title} | ${root?.title ?? page.wiki}`;
     const description = plain(page.summary);
     const picture = page.thumb ?? page.info?.image;
     const images = picture ? [{ url: SITE + picture.src, width: picture.width, height: picture.height, alt: picture.alt }] : undefined;
@@ -206,7 +351,7 @@ export function wikiMetadata(page: WikiPage): Metadata {
         title,
         description,
         alternates: { canonical: url },
-        openGraph: { type: "article", url, siteName: root?.title ?? "Dropdown", locale: "ko_KR", modifiedTime: page.updated, title, description, images },
+        openGraph: { type: "article", url, siteName: root?.title ?? "Dropdown", locale: "ko_KR", publishedTime: page.published, modifiedTime: page.updated, title, description, images },
         twitter: { card: images ? "summary_large_image" : "summary", title, description, images },
     };
 }

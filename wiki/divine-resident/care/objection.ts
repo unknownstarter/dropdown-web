@@ -35,5 +35,6 @@ export default {
         },
         { type: "p", text: "이의를 제기하다가 골든타임이 끝나는 일은 없습니다. 마지막 1분은 줄지 않습니다. 처방이 위험한 이유는 회진 노트에서 볼 수 있습니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

@@ -13,5 +13,6 @@ export default {
         { type: "p", text: "게임에 나오는 심장과 혈관은 BodyParts3D의 인체 모델로 만들었습니다." },
         { type: "p", text: "BodyParts3D, (c) The Database Center for Life Science, [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)" },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

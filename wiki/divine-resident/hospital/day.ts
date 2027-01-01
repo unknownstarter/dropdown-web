@@ -54,5 +54,6 @@ export default {
         },
         { type: "p", text: "시간이 모자라면 골든타임을 먼저 올리고, 치료에 자주 실패하면 손 떨림 보정을 먼저 올리는 것이 좋습니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

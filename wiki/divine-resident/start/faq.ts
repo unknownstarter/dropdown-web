@@ -35,5 +35,7 @@ export default {
         { type: "h3", text: "다른 문의는 어디로 하나요" },
         { type: "p", text: "[지원 페이지](https://www.dropdown.xyz/game/divine-resident/support.html)를 보거나 hello@dropdown.xyz 로 보내 주세요. 기기 이름과 앱 버전을 함께 적으면 더 빨리 확인할 수 있습니다." },
     ],
+    faq: true,
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

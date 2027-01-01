@@ -3,6 +3,7 @@ import type { WikiFile } from "../../../../lib/wiki-page";
 export default {
     order: 8,
     title: "최강민",
+    seoTitle: "최강민 환자 공략",
     summary: "친구가 던진 야구공에 맞고 쓰러진 고교 투수입니다. 1장에서 골든타임이 가장 짧습니다.",
     thumb: { src: "/wiki/divine-resident/patients/choi-kangmin-card.webp", width: 640, height: 400, alt: "야구 유니폼을 입은 최강민" },
     info: {
@@ -130,5 +131,6 @@ export default {
             ],
         },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

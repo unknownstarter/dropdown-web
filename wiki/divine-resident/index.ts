@@ -3,7 +3,8 @@ import type { WikiFile } from "../../lib/wiki-page";
 export default {
     order: 0,
     title: "신의 레지던트 위키",
-    summary: "신의 레지던트의 진료 방법, 병원 생활, 등장인물, 환자, 참고 논문을 정리한 공식 위키입니다.",
+    seoTitle: "신의 레지던트 위키 | 공략, 등장인물, 환자, 참고 논문",
+    summary: "환자를 살리는 병원 시뮬레이션 게임 신의 레지던트의 공식 위키입니다. 진료 방법, 병원 생활, 등장인물, 환자, 참고 논문을 정리했습니다.",
     thumb: { src: "/wiki/divine-resident/feature.webp", width: 1024, height: 500, alt: "신의 레지던트의 주인공 오늘과 꼬마 의사 노아" },
     body: [
         {
@@ -56,5 +57,14 @@ export default {
             ],
         },
     ],
+    game: {
+        name: "신의 레지던트",
+        alternateName: ["Divine Resident", "神の研修医"],
+        description: "신의 레지던트는 꼴등으로 졸업한 내과 1년 차가 그날 아침으로 되돌아가며 환자를 살리고 세계 최고의 의사로 성장하는 아이폰, 안드로이드용 병원 시뮬레이션 게임입니다.",
+        genre: ["병원 시뮬레이션", "의료 어드벤처"],
+        platforms: ["iOS", "Android"],
+        languages: ["ko", "en", "ja"],
+    },
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

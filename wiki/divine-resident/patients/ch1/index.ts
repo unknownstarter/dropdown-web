@@ -20,5 +20,6 @@ export default {
         },
         { type: "p", text: "넷째 날이 끝나면 [승진 심사](docs:hospital/rank)를 받습니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;
