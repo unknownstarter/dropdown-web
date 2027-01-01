@@ -123,6 +123,10 @@ npm run build
 - `fold` 안의 글은 찾기, 요약, 이 쪽의 차례에 나오지 않고, 검색 엔진이 미리보기로 쓰지 않게 `data-nosnippet` 으로 감싸인다. `summary` 에는 정답을 적지 않는다
 - `h2` 와 `h3` 은 오른쪽 "이 쪽의 차례" 에 실린다. 제목 글자가 곧 주소의 `#` 뒤에 붙는 이름이다
 
+### 검색에 쓰는 값
+
+`seoTitle` 은 검색 결과에 나오는 제목, `published` 는 처음 올린 날이다. 첫 쪽의 `game` 은 게임 정보(VideoGame), `faq: true` 는 질문과 답(FAQPage)의 구조화 자료가 된다. `faq` 쪽에서는 `h3` 이 질문이고 바로 아래 글이 답이다.
+
 ### 의학 쪽
 
 `medical: true` 인 쪽과 그 아래 쪽은 `lib/wiki.ts` 의 `MEDICAL_PUBLIC` 에 그 위키가 있을 때만 공개된다. 없으면 목차, 주소, 찾기, 사이트맵에서 빠진다. 그 쪽을 가리키는 링크는 글자만 남는다.
@@ -142,6 +146,7 @@ WIKI_DRAFT=1 npm run dev
 | 왼쪽 목차, 길 표시, 이전과 다음, 갈래 카드 | `components/wiki/` |
 | 찾기 (`/<위키 이름>/docs/search.json`) | `app/[wiki]/docs/search.json/route.ts` |
 | `/sitemap.xml`, `/llms.txt` 의 위키 한 줄 | `app/sitemap.ts`, `app/llms.txt/route.ts` |
+| AI 안내 파일 (`/<위키 이름>/docs/llms.txt`, `llms-full.txt`). `fold` 안의 글은 빠진다 | `app/[wiki]/docs/`, `lib/wiki.ts` |
 | `/<위키 이름>` 에서 위키로 가는 임시 이동 | `next.config.ts` |
 
 ### 화면

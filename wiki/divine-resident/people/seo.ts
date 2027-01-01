@@ -36,5 +36,6 @@ export default {
         { type: "h2", text: "짝 능력" },
         { type: "p", text: "손끝 감각입니다. 치료 판정이 넉넉해집니다. 5장부터 짝으로 고를 수 있습니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

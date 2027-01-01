@@ -3,6 +3,7 @@ import type { WikiFile } from "../../../../lib/wiki-page";
 export default {
     order: 2,
     title: "한지호",
+    seoTitle: "한지호 환자 공략",
     summary: "덩크를 하고 내려오다가 쓰러진 대학 농구 선수입니다. 숨을 쉬기 어려워합니다.",
     thumb: { src: "/wiki/divine-resident/patients/han-jiho-card.webp", width: 640, height: 400, alt: "농구 유니폼을 입은 한지호" },
     info: {
@@ -113,5 +114,6 @@ export default {
             ],
         },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

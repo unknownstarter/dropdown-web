@@ -3,6 +3,7 @@ import type { WikiFile } from "../../../../lib/wiki-page";
 export default {
     order: 7,
     title: "조영식",
+    seoTitle: "조영식 환자 공략",
     summary: "찜질방에서 자다가 깨어나지 않은 이삿짐 기사입니다. 흔들어도 반응이 없습니다.",
     thumb: { src: "/wiki/divine-resident/patients/cho-youngsik-card.webp", width: 640, height: 400, alt: "주황색 찜질복을 입고 머리에 수건을 두른 조영식" },
     info: {
@@ -116,5 +117,6 @@ export default {
             ],
         },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

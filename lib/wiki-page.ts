@@ -18,6 +18,8 @@ export type WikiFile = {
     /** Position within its branch. Lowest first. */
     order: number;
     title: string;
+    /** Title for search engines and sharing, when `title` alone says too little. */
+    seoTitle?: string;
     /** Short name for the contents list. Falls back to `title`. */
     nav?: string;
     /** One or two sentences for cards, search results and sharing. No answers here. */
@@ -29,6 +31,12 @@ export type WikiFile = {
     body: WikiBlock[];
     /** A page with medical content. Left out of the public build unless its wiki is in MEDICAL_PUBLIC (lib/wiki.ts). */
     medical?: boolean;
+    /** Every h3 is a question and the paragraphs under it are the answer. Adds FAQPage data. */
+    faq?: boolean;
+    /** Only on a wiki's first page: the game the wiki is about, as schema.org VideoGame data. */
+    game?: { name: string; alternateName: string[]; description: string; genre: string[]; platforms: string[]; languages: string[] };
+    /** The day it went up, YYYY-MM-DD. */
+    published: string;
     /** The day it was last changed, YYYY-MM-DD. */
     updated: string;
 };

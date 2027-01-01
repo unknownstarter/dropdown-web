@@ -42,5 +42,6 @@ export default {
         { type: "h2", text: "짝 능력" },
         { type: "p", text: "배짱입니다. 확신이 80%보다 낮아도 준비 시간 없이 치료합니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

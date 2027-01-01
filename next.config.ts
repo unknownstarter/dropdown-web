@@ -26,6 +26,11 @@ const wikis = existsSync(WIKI_DIR)
     : [];
 
 const nextConfig: NextConfig = {
+    // The html tag says English on every page, so the Korean sections name their language in a header, which Bing reads.
+    async headers() {
+        const korean = [{ key: "Content-Language", value: "ko" }];
+        return [...wikis.map((wiki) => `/${wiki}/docs/:path*`), "/ko/:path*"].map((source) => ({ source, headers: korean }));
+    },
     async redirects() {
         return wikis.map((wiki) => ({ source: `/${wiki}`, destination: `/${wiki}/docs`, permanent: false }));
     },

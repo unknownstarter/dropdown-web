@@ -37,5 +37,6 @@ export default {
         { type: "h2", text: "짝 능력" },
         { type: "p", text: "소거법입니다. 틀린 병 하나가 지워진 채로 진료를 시작합니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

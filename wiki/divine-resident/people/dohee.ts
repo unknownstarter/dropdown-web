@@ -48,5 +48,6 @@ export default {
         { type: "h2", text: "짝 능력" },
         { type: "p", text: "요약 수첩입니다. 그날 첫 힌트가 무료입니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

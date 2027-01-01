@@ -41,5 +41,6 @@ export default {
         { type: "h2", text: "짝 능력" },
         { type: "p", text: "침착입니다. 골든타임이 3분 늘어납니다." },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

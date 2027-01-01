@@ -21,10 +21,11 @@ export default function Footer() {
                 <Link href="/about" className="hover:text-white/60 transition-colors">About</Link>
             </nav>
             {/* Plain links so search engines can reach the game pages (the product list above is collapsed until opened). */}
-            <nav aria-label="Game sites" className="flex justify-center gap-4">
+            <nav aria-label="Game sites" className="flex flex-wrap justify-center gap-x-4 gap-y-2 px-6">
                 {games.map((game) => (
                     <a key={game.name} href={`/game/${game.name}`} className="hover:text-white/60 transition-colors">{game.footerLabel}</a>
                 ))}
+                <Link href="/divine-resident/docs" lang="ko" className="hover:text-white/60 transition-colors">신의 레지던트 위키</Link>
             </nav>
             <div className="flex justify-center gap-4">
                 <Link href="/privacy" className="hover:text-white/60 transition-colors">개인정보처리방침</Link>

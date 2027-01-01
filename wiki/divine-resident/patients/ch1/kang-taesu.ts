@@ -3,6 +3,7 @@ import type { WikiFile } from "../../../../lib/wiki-page";
 export default {
     order: 1,
     title: "강태수",
+    seoTitle: "강태수 환자 공략",
     summary: "운전하다가 말이 어눌해진 택시 기사입니다. 게임에서 처음 만나는 환자입니다.",
     thumb: { src: "/wiki/divine-resident/patients/kang-taesu-card.webp", width: 640, height: 400, alt: "회색 조끼를 입은 택시 기사 강태수" },
     info: {
@@ -124,5 +125,6 @@ export default {
             ],
         },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;

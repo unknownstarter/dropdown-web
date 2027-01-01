@@ -3,6 +3,7 @@ import type { WikiFile } from "../../../../lib/wiki-page";
 export default {
     order: 4,
     title: "한지석",
+    seoTitle: "한지석 환자 공략",
     summary: "동생의 병문안을 왔다가 가슴이 아파 쓰러진 환자입니다.",
     thumb: { src: "/wiki/divine-resident/patients/han-jiseok-card.webp", width: 640, height: 400, alt: "남색 운동복을 입은 한지석" },
     info: {
@@ -126,5 +127,6 @@ export default {
             ],
         },
     ],
+    published: "2026-12-31",
     updated: "2026-12-31",
 } satisfies WikiFile;
