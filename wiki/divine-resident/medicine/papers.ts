@@ -1,7 +1,7 @@
 import type { WikiFile } from "../../../lib/wiki-page";
 
 export default {
-    order: 2,
+    order: 22,
     title: "논문 317편",
     summary: "회진 노트에 실린 논문의 발표 시기와 학술지를 정리했습니다.",
     thumb: { src: "/wiki/divine-resident/cards/papers.webp", width: 640, height: 400, alt: "책을 펼쳐 든 노아" },
