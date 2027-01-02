@@ -1,7 +1,7 @@
 import type { WikiFile } from "../../../lib/wiki-page";
 
 export default {
-    order: 3,
+    order: 23,
     title: "의료 안내",
     summary: "이 게임과 위키는 의료 조언이 아닙니다. 잘못된 내용을 알려 주는 방법도 적었습니다.",
     thumb: { src: "/wiki/divine-resident/cards/about.webp", width: 640, height: 400, alt: "두 손을 허리에 얹은 윤세라" },

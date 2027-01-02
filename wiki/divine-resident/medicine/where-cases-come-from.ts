@@ -1,7 +1,7 @@
 import type { WikiFile } from "../../../lib/wiki-page";
 
 export default {
-    order: 1,
+    order: 21,
     title: "환자를 만든 방법",
     summary: "환자 100명의 병은 실제 증례를 바탕으로 했습니다. 이름과 이야기는 새로 지었습니다.",
     thumb: { src: "/wiki/divine-resident/cards/cases.webp", width: 640, height: 400, alt: "활짝 편 손바닥" },
